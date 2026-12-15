@@ -11,7 +11,7 @@ const items = [
         number: '01',
         title: 'Identidad y Raíz',
         description:
-            'Llevamos el nombre de nuestra tierra con orgullo. Desde la Mixteca demostramos que aquí se construye trabajo de clase mundial.',
+            'Un restaurante de los portales y una tienda de barrio en Cholula venden de manera distinta. Diseñamos el sistema para la forma en que trabaja tu equipo.',
     },
     {
         number: '02',

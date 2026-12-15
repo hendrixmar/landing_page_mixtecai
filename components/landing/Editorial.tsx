@@ -25,7 +25,7 @@ export default function Editorial() {
             >
                 <motion.img
                     src="https://images.pexels.com/photos/4011030/pexels-photo-4011030.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2"
-                    alt="Detalle de taller oaxaqueño"
+                    alt="Detalle de un taller artesanal"
                     className="editorial-image"
                     style={{ scale: imgScale }}
                 />
@@ -41,7 +41,7 @@ export default function Editorial() {
                     El Taller <br />Digital
                 </h2>
                 <p className="editorial-body">
-                    Ubicados en el corazón de la Mixteca Oaxaqueña, encontramos inspiración en la tradición para construir el futuro. Nuestro taller combina la dedicación del trabajo presencial con el alcance que la tecnología nos permite, siempre cerca de nuestros clientes.
+                    En San Pedro Cholula, Puebla, trabajamos con quienes atienden el mostrador, llevan las cuentas y salen a cobrar. Con ellos probamos cada herramienta antes de ponerla en marcha.
                 </p>
                 <div>
                     <a href="#" className="btn-solid">Conocer al Equipo</a>

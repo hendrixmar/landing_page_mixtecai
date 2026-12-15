@@ -2,26 +2,18 @@
 
 import { useEffect, useRef } from 'react';
 
-const OAXACA_WORDS = [
-    'quesillo', 'tlayuda', 'memela', 'mole', 'mezcal', 'chocolate',
-    'chapulín', 'tasajo', 'tejate', 'tamales', 'barbacoa', 'mixteca',
-    'guelaguetza', 'alebrije', 'barro negro', 'tapete', 'huipil',
-    'copal', 'pulque', 'totopos', 'empanada', 'nicuatole', 'pan de yema',
-    'chilacayota', 'chintextle', 'hierba santa', 'hoja santa',
-    'enmolada', 'entomatada', 'enchilada', 'pozole', 'maguey',
-    'agave', 'petate', 'morral', 'rebozo', 'calenda', 'tepache',
-    'nieve', 'paleta', 'cacahuate', 'amaranto', 'nopal',
+const CHOLULA_WORDS = [
+    'talavera', 'barro', 'alfarería', 'taller', 'oficio', 'cantera',
+    'maíz', 'atole', 'mole', 'cemita', 'chalupas', 'memelas', 'cacao',
+    'mercado', 'trueque', 'feria', 'barrio', 'fiesta', 'campanas',
+    'portales', 'cúpulas', 'maguey', 'nopal', 'volcanes', 'milpa',
 ];
 
-const OAXACA_PLACES = [
-    'Mitla', 'Monte Albán', 'Huajuapan', 'Cerro de las Minas',
-    'Hierve el Agua', 'Tule', 'Zaachila', 'Yagul', 'Cuilápam',
-    'Teotitlán', 'Tlaxiaco', 'Juxtlahuaca', 'Nochixtlán',
-    'Putla', 'Pinotepa', 'Juchitán', 'Tehuantepec', 'Ixtlán',
-    'Huautla', 'Tuxtepec', 'Puerto Escondido', 'Mazunte',
-    'Zipolite', 'San Bartolo', 'Atzompa', 'Ocotlán',
-    'Tlacolula', 'Etla', 'Pochutla', 'Miahuatlán',
-    'Tonalá', 'Santiago Apoala', 'San José del Pacífico',
+const CHOLULA_PLACES = [
+    'San Pedro Cholula', 'Puebla', 'Gran Pirámide', 'Plaza de la Concordia',
+    'Los Portales', 'San Gabriel', 'Los Remedios', 'Santa María Xixitla',
+    'San Miguel Tianguisnahuac', 'Santiago Mixquitla', 'San Matías Cocoyotla',
+    'San Cristóbal Tepontla', 'Popocatépetl', 'Iztaccíhuatl',
 ];
 
 const WORD_FONT_SIZE = 11;
@@ -79,7 +71,7 @@ export default function AsciiCanvas() {
 
         function createWord(forceBottom = false): FloatingWord {
             return {
-                word: OAXACA_WORDS[Math.floor(Math.random() * OAXACA_WORDS.length)],
+                word: CHOLULA_WORDS[Math.floor(Math.random() * CHOLULA_WORDS.length)],
                 x: Math.random() * width,
                 y: forceBottom ? height + 20 : height * 0.3 + Math.random() * height * 0.45,
                 speed: 0.12 + Math.random() * 0.3,
@@ -93,7 +85,7 @@ export default function AsciiCanvas() {
                 // Fill each row with place names end-to-end
                 let x = -(Math.random() * 200);
                 while (x < width + 200) {
-                    const place = OAXACA_PLACES[Math.floor(Math.random() * OAXACA_PLACES.length)];
+                    const place = CHOLULA_PLACES[Math.floor(Math.random() * CHOLULA_PLACES.length)];
                     places.push({
                         place,
                         row,
@@ -138,7 +130,7 @@ export default function AsciiCanvas() {
             const my = mouseRef.current.y;
             const t = timeRef.current;
 
-            // ── Wave layer: Oaxacan places ──
+            // ── Wave layer: Cholula ──
             const waveZoneStart = height * 0.55;
             const waveZoneHeight = height * 0.42;
             const rowSpacing = waveZoneHeight / WAVE_ROWS;

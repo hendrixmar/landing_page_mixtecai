@@ -4,7 +4,7 @@ export default function Footer() {
             <div>
                 <span className="eyebrow">Artesanos Digitales</span>
                 <p className="meta-text footer-address">
-                    Huajuapan de León, Oaxaca, México.<br />
+                    San Pedro Cholula, Puebla, México.<br />
                     Código hecho a mano.
                 </p>
             </div>

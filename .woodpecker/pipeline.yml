@@ -1,0 +1,60 @@
+when:
+  - event: pull_request
+  - event: push
+    branch: main
+
+concurrency: 1
+
+steps:
+  checks:
+    image: python:3.13-slim
+    commands:
+      - python -m unittest discover -s scripts
+
+  build:
+    image: docker:27
+    commands:
+      - docker build --network=host -f Dockerfile.public --build-arg REVISION="$CI_COMMIT_SHA" -t "mixtecai:$CI_PIPELINE_NUMBER" .
+
+  publish:
+    image: docker:27
+    when:
+      - event: push
+        branch: main
+    environment:
+      PULP_USER:
+        from_secret: pulp_user
+      PULP_PASS:
+        from_secret: pulp_password
+    commands:
+      - |
+        set -eu
+        image="crisol.ephemeral.internal:8088/mixtecai/landing:prod-$CI_COMMIT_SHA"
+        export DOCKER_CONFIG=$(mktemp -d)
+        trap 'rm -f "$DOCKER_CONFIG/config.json"' EXIT
+        printf '{"auths":{"crisol.ephemeral.internal:8088":{"auth":"' > "$DOCKER_CONFIG/config.json"
+        printf '%s:%s' "$PULP_USER" "$PULP_PASS" | base64 | tr -d '\n' >> "$DOCKER_CONFIG/config.json"
+        printf '"}}}' >> "$DOCKER_CONFIG/config.json"
+        unset PULP_USER PULP_PASS
+        docker tag "mixtecai:$CI_PIPELINE_NUMBER" "$image"
+        docker push "$image"
+
+  scan:
+    image: aquasec/trivy:latest
+    commands:
+      - trivy image --image-src docker --exit-code 1 --severity HIGH,CRITICAL --ignore-unfixed "mixtecai:$CI_PIPELINE_NUMBER"
+
+  deploy:
+    image: python:3.13-slim
+    when:
+      - event: push
+        branch: main
+    environment:
+      DOKPLOY_URL:
+        from_secret: mixtecai_url
+      DOKPLOY_API_KEY:
+        from_secret: mixtecai_key
+      COMPOSE_ID:
+        from_secret: mixtecai_compose
+    commands:
+      - python scripts/deploy.py

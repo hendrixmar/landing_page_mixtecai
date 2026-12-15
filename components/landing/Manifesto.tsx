@@ -49,7 +49,7 @@ export default function Manifesto() {
                     animate={inView ? { opacity: 1, y: 0 } : {}}
                     transition={{ ...slow, delay: 0.6 }}
                 >
-                    Ya no solo tejemos palma o tallamos madera, ahora esculpimos algoritmos y le damos forma al código.
+                    En Cholula, cada taller tiene su manera de hacer las cosas. La nuestra empieza por conocer la tuya.
                 </motion.p>
             </motion.div>
             <ScrollArrow to="problem" />

@@ -14,6 +14,7 @@ interface Project {
     longDescription: string;
     features: string[];
     url: string;
+    action: string;
     tags: string[];
     images: string[];
 }
@@ -21,278 +22,71 @@ interface Project {
 const projects: Project[] = [
     {
         number: '01',
-        name: 'HMS',
-        subtitle: 'Sistema de Gestión Hospitalaria',
-        shortDescription:
-            'Plataforma integral para clínicas y consultorios. Expedientes médicos electrónicos, historial de citas, historia clínica, consultas y laboratorios — todo en un solo lugar.',
+        name: 'MAFEVA',
+        subtitle: 'Cobranza en campo',
+        shortDescription: 'Organiza las visitas del día según los saldos pendientes de cada cliente.',
         longDescription:
-            'HMS es una plataforma médica completa diseñada para clínicas, consultorios y hospitales pequeños. Permite a los profesionales de la salud gestionar expedientes electrónicos, agendar citas, registrar consultas y laboratorios, y mantener un historial clínico completo de cada paciente. Construido con enfoque en la experiencia del personal médico, para que puedan enfocarse en lo que importa: sus pacientes.',
+            'MAFEVA convierte las cuentas por cobrar en una ruta de trabajo. El equipo consulta las facturas pendientes antes de cada visita y registra los acuerdos al terminar. El acceso es para personal autorizado.',
         features: [
-            'Expedientes médicos electrónicos',
-            'Agenda y gestión de citas',
-            'Historial clínico completo',
-            'Registro de consultas y laboratorios',
-            'Reportes y estadísticas',
+            'Cartera y facturas vencidas',
+            'Rutas diarias por cobrador',
+            'Seguimiento de visitas y acuerdos',
         ],
-        url: 'https://hms.artesanosdigitalescom.com.mx/',
-        tags: ['Salud', 'Expedientes', 'Gestión'],
-        images: [
-            'https://images.pexels.com/photos/7089401/pexels-photo-7089401.jpeg?auto=compress&cs=tinysrgb&w=1200',
-            'https://images.pexels.com/photos/7088530/pexels-photo-7088530.jpeg?auto=compress&cs=tinysrgb&w=1200',
-            'https://images.pexels.com/photos/4031818/pexels-photo-4031818.jpeg?auto=compress&cs=tinysrgb&w=1200',
-        ],
+        url: 'https://mafeva.artesanosdigitales.tech/',
+        action: 'Ver acceso a MAFEVA',
+        tags: ['Cobranza', 'Rutas'],
+        images: ['/portfolio/mafeva.jpg'],
     },
     {
         number: '02',
-        name: 'TransPort',
-        subtitle: 'Gestión de Transporte y Flotas',
-        shortDescription:
-            'Sistema completo para empresas de transporte de pasajeros. Venta de boletos, gestión de rutas, encomiendas, reportes financieros y control de gastos.',
+        name: 'TierraPay',
+        subtitle: 'Venta de terrenos',
+        shortDescription: 'Explora un fraccionamiento y compara lotes disponibles en el plano.',
         longDescription:
-            'TransPort es una solución end-to-end para empresas de transporte de pasajeros. Permite vender boletos en taquilla, gestionar rutas y flota, administrar encomiendas, generar reportes financieros y controlar gastos operativos en tiempo real. Diseñado para mantener toda la operación bajo control desde un solo panel.',
+            'En el sitio de Baja Home puedes recorrer los desarrollos, consultar la superficie de cada lote y compartir una opción con quien te ayuda a decidir.',
         features: [
-            'Venta de boletos en taquilla',
-            'Gestión de rutas y flotillas',
-            'Módulo de encomiendas',
-            'Reportes financieros diarios',
-            'Control de gastos operativos',
+            'Plano interactivo de lotes',
+            'Filtros de disponibilidad',
+            'Fichas con superficie y precio',
         ],
-        url: 'https://transport.artesanosdigitalescom.com.mx/',
-        tags: ['Transporte', 'Logística', 'Finanzas'],
-        images: [
-            'https://images.pexels.com/photos/1426516/pexels-photo-1426516.jpeg?auto=compress&cs=tinysrgb&w=1200',
-            'https://images.pexels.com/photos/3806753/pexels-photo-3806753.jpeg?auto=compress&cs=tinysrgb&w=1200',
-            'https://images.pexels.com/photos/210182/pexels-photo-210182.jpeg?auto=compress&cs=tinysrgb&w=1200',
-        ],
+        url: 'https://tierrapay.artesanosdigitales.tech/explorar',
+        action: 'Explorar terrenos',
+        tags: ['Inmobiliaria', 'Mapas'],
+        images: ['/portfolio/tierrapay.jpg'],
     },
     {
         number: '03',
-        name: 'PraderaOS',
-        subtitle: 'Gestión Urbana Inteligente',
-        shortDescription:
-            'Plataforma para administración de fraccionamientos y desarrollos urbanos. Propiedades, residentes, mantenimiento, cobros y órdenes de trabajo con mapa.',
+        name: 'POS',
+        subtitle: 'Punto de venta Trama',
+        shortDescription: 'Prueba una venta en una tienda, un restaurante o una farmacia.',
         longDescription:
-            'PraderaOS es la herramienta que todo administrador de fraccionamiento necesita. Centraliza el registro de propiedades y residentes, gestiona pagos y cobros, organiza órdenes de trabajo y mantenimiento, y visualiza todo el desarrollo en un mapa interactivo. Ideal para fraccionamientos, desarrollos urbanos y comunidades residenciales.',
+            'Elige un giro en Trama y prueba el punto de venta con datos ficticios. Puedes recorrer el proceso de cobro y consultar cómo se refleja una venta en el inventario y la caja.',
         features: [
-            'Registro de propiedades y residentes',
-            'Gestión de cobros y pagos',
-            'Órdenes de trabajo y mantenimiento',
-            'Visualización en mapa interactivo',
-            'Sistema de quejas y seguimiento',
+            'Perfiles para distintos giros',
+            'Ventas e inventario',
+            'Cortes de caja y reportes',
         ],
-        url: 'https://urban-os.artesanosdigitalescom.com.mx/',
-        tags: ['Inmobiliaria', 'Administración', 'Mapas'],
-        images: [
-            'https://images.pexels.com/photos/1396122/pexels-photo-1396122.jpeg?auto=compress&cs=tinysrgb&w=1200',
-            'https://images.pexels.com/photos/280221/pexels-photo-280221.jpeg?auto=compress&cs=tinysrgb&w=1200',
-            'https://images.pexels.com/photos/439391/pexels-photo-439391.jpeg?auto=compress&cs=tinysrgb&w=1200',
-        ],
+        url: 'https://pos.artesanosdigitales.tech/demo',
+        action: 'Probar el punto de venta',
+        tags: ['Comercio', 'Inventario'],
+        images: ['/portfolio/pos.jpg'],
     },
     {
         number: '04',
-        name: 'InsurePipe',
-        subtitle: 'ERP para Agencias de Seguros',
-        shortDescription:
-            'Sistema integral para agencias de seguros. Gestión de pólizas, clientes, siniestros, comisiones y cobranza — todo el pipeline del negocio asegurador.',
+        name: 'DeepRead',
+        subtitle: 'Lectura digital',
+        shortDescription: 'Lee a tu ritmo y alterna entre páginas, palabras y grupos de frases.',
         longDescription:
-            'InsurePipe es un ERP diseñado específicamente para agencias de seguros. Centraliza la gestión de pólizas, el seguimiento de clientes y prospectos, la administración de siniestros, el cálculo de comisiones y la cobranza. Permite a los agentes tener visibilidad completa de su cartera y automatizar procesos que antes se manejaban en hojas de cálculo.',
+            'Prueba varias formas de leer el mismo texto. DeepRead permite abrir libros y artículos, marcar pasajes y retomar la lectura donde la dejaste.',
         features: [
-            'Gestión completa de pólizas',
-            'Pipeline de clientes y prospectos',
-            'Seguimiento de siniestros',
-            'Cálculo automático de comisiones',
-            'Módulo de cobranza y pagos',
+            'Lectura de PDF, EPUB y artículos web',
+            'Presentación por palabras o frases',
+            'Subrayado y vocabulario personal',
         ],
-        url: 'https://erp-seguros.artesanosdigitalescom.com.mx/',
-        tags: ['Seguros', 'ERP', 'Finanzas'],
-        images: [
-            'https://images.pexels.com/photos/7821486/pexels-photo-7821486.jpeg?auto=compress&cs=tinysrgb&w=1200',
-            'https://images.pexels.com/photos/4386431/pexels-photo-4386431.jpeg?auto=compress&cs=tinysrgb&w=1200',
-            'https://images.pexels.com/photos/6694543/pexels-photo-6694543.jpeg?auto=compress&cs=tinysrgb&w=1200',
-        ],
-    },
-    {
-        number: '05',
-        name: 'Sistema POS',
-        subtitle: 'Punto de Venta para Restaurantes y Comercios',
-        shortDescription:
-            'Sistema de punto de venta con mapa de mesas, inventario automatizado, cortes de caja, proveedores y reportes financieros para negocios.',
-        longDescription:
-            'Un punto de venta completo para restaurantes y comercios. Incluye plano de mesas interactivo para restaurantes, venta en caja con escaneo de códigos, control de inventario en tiempo real, gestión de proveedores y compras, órdenes, gastos, márgenes de utilidad, facturación y estacionamiento. Diseñado para operar rápido y confiable en negocios con alto volumen.',
-        features: [
-            'Plano de mesas interactivo (Restaurant POS)',
-            'Punto de venta con escaneo de códigos',
-            'Inventario y proveedores en tiempo real',
-            'Cortes de caja y reportes financieros',
-            'Gastos, márgenes y facturación',
-        ],
-        url: 'https://pos.artesanosdigitalescom.com.mx/login',
-        tags: ['Restaurantes', 'POS', 'Inventario'],
-        images: [
-            '/portfolio/pos/floor-plan.png',
-            '/portfolio/pos/punto-venta.png',
-            '/portfolio/pos/tablero.png',
-        ],
-    },
-    {
-        number: '06',
-        name: 'Jametaro',
-        subtitle: 'Sitio Web para Restaurante de Sushi',
-        shortDescription:
-            'Sitio web y plataforma digital para Jametaro, restaurante de sushi en Oaxaca. Menú en línea, reservaciones y presencia digital.',
-        longDescription:
-            'Jametaro es un restaurante de sushi ubicado en Oaxaca que combina la tradición culinaria japonesa con el espíritu local. Desarrollamos su plataforma digital completa: sitio web con menú interactivo, sistema de reservaciones, galería fotográfica y presencia en línea que refleja la identidad única del restaurante — desde su icónico logo hasta la atmósfera de su local.',
-        features: [
-            'Sitio web con identidad de marca',
-            'Menú digital interactivo',
-            'Sistema de reservaciones',
-            'Galería fotográfica del restaurante',
-            'Optimizado para móviles',
-        ],
-        url: 'https://jametaro.artesanosdigitalescom.com.mx/',
-        tags: ['Restaurante', 'Sushi', 'Web'],
-        images: [
-            '/portfolio/jametaro/logo.png',
-            '/portfolio/jametaro/storefront.jpg',
-        ],
-    },
-    {
-        number: '07',
-        name: 'Reyna Roja',
-        subtitle: 'Sitio Web para Restaurante Mar y Tierra en Veracruz',
-        shortDescription:
-            'Sitio web elegante para Reyna Roja, restaurante mar y tierra en Veracruz. Identidad de marca refinada, menú visual y reservaciones.',
-        longDescription:
-            'Reyna Roja es un restaurante mar y tierra ubicado en Veracruz que combina mariscos frescos con cortes a la parrilla. Desarrollamos su sitio web con una identidad visual elegante en tonos rojo profundo y dorado, tipografía editorial, presentación del menú, galería del restaurante y enlaces directos para reservación — diseñado para reflejar la sofisticación de la experiencia gastronómica.',
-        features: [
-            'Diseño editorial elegante',
-            'Identidad de marca refinada',
-            'Menú visual destacado',
-            'Galería del restaurante',
-            'Optimizado para móviles',
-        ],
-        url: 'https://reynaroja.artesanosdigitalescom.com.mx/',
-        tags: ['Restaurante', 'Mar y Tierra', 'Web'],
-        images: [
-            '/portfolio/reyna-roja/hero-dish.jpg',
-            '/portfolio/reyna-roja/restaurant_bar.png',
-            '/portfolio/reyna-roja/restaurant_table.png',
-        ],
-    },
-    {
-        number: '08',
-        name: 'BMS',
-        subtitle: 'Business Management System',
-        shortDescription:
-            'Plataforma de gestión empresarial para pequeñas y medianas empresas. Operación, finanzas, clientes y reportes ejecutivos — todo el negocio en un solo panel.',
-        longDescription:
-            'BMS es un sistema integral de gestión empresarial diseñado para PyMEs que necesitan visibilidad completa de su operación. Centraliza la gestión de clientes, finanzas, inventario, reportes y flujos operativos. Construido como una plataforma modular que crece con el negocio, conectando equipos administrativos, operativos y directivos en un mismo entorno.',
-        features: [
-            'Gestión de clientes y operaciones',
-            'Módulos de finanzas y reportes',
-            'Panel ejecutivo con KPIs',
-            'API REST para integraciones',
-            'Roles y permisos granulares',
-        ],
-        url: 'https://bms.artesanosdigitalescom.com.mx/',
-        tags: ['ERP', 'Gestión', 'PyME'],
-        images: [
-            'https://images.pexels.com/photos/3184292/pexels-photo-3184292.jpeg?auto=compress&cs=tinysrgb&w=1200',
-            'https://images.pexels.com/photos/669619/pexels-photo-669619.jpeg?auto=compress&cs=tinysrgb&w=1200',
-            'https://images.pexels.com/photos/590022/pexels-photo-590022.jpeg?auto=compress&cs=tinysrgb&w=1200',
-        ],
-    },
-    {
-        number: '09',
-        name: 'Municipality OS',
-        subtitle: 'Plataforma Digital para Municipios',
-        shortDescription:
-            'Sistema integral para gobiernos municipales. Trámites ciudadanos, gestión interna, transparencia y servicios públicos digitalizados.',
-        longDescription:
-            'Municipality OS es una plataforma diseñada para modernizar la administración municipal. Permite a los gobiernos locales digitalizar trámites ciudadanos, gestionar áreas internas, publicar información de transparencia y operar servicios públicos desde una sola herramienta. Reduce filas, agiliza procesos y mejora la relación entre ciudadanos y autoridades.',
-        features: [
-            'Portal de trámites ciudadanos',
-            'Gestión interna de áreas y personal',
-            'Transparencia y datos abiertos',
-            'Reportes y seguimiento de servicios',
-            'Notificaciones a residentes',
-        ],
-        url: 'https://municipality-os.artesanosdigitalescom.com.mx/',
-        tags: ['Gobierno', 'GovTech', 'Ciudadanos'],
-        images: [
-            'https://images.pexels.com/photos/2422259/pexels-photo-2422259.jpeg?auto=compress&cs=tinysrgb&w=1200',
-            'https://images.pexels.com/photos/2774556/pexels-photo-2774556.jpeg?auto=compress&cs=tinysrgb&w=1200',
-            'https://images.pexels.com/photos/1108101/pexels-photo-1108101.jpeg?auto=compress&cs=tinysrgb&w=1200',
-        ],
-    },
-    {
-        number: '10',
-        name: 'Evolucione',
-        subtitle: 'Plataforma de Lectura Rápida',
-        shortDescription:
-            'Entrenamiento de lectura rápida online. Ejercicios guiados, métricas de palabras por minuto, comprensión y progreso medible sesión tras sesión.',
-        longDescription:
-            'Evolucione es una plataforma para entrenar lectura rápida de forma estructurada. Combina ejercicios visuales, pruebas de comprensión y métricas de palabras por minuto para que cada usuario pueda ver — y comparar — su evolución a lo largo del tiempo. Diseñada para estudiantes, profesionistas y cualquier persona que quiera leer más en menos tiempo sin sacrificar comprensión.',
-        features: [
-            'Ejercicios guiados de lectura rápida',
-            'Medición de WPM (palabras por minuto)',
-            'Pruebas de comprensión lectora',
-            'Historial de progreso por sesión',
-            'Niveles y rutinas progresivas',
-        ],
-        url: 'https://evolucione.artesanosdigitalescom.com.mx/',
-        tags: ['Educación', 'Lectura Rápida', 'Productividad'],
-        images: [
-            'https://images.pexels.com/photos/4145190/pexels-photo-4145190.jpeg?auto=compress&cs=tinysrgb&w=1200',
-            'https://images.pexels.com/photos/256541/pexels-photo-256541.jpeg?auto=compress&cs=tinysrgb&w=1200',
-            'https://images.pexels.com/photos/261909/pexels-photo-261909.jpeg?auto=compress&cs=tinysrgb&w=1200',
-        ],
-    },
-    {
-        number: '11',
-        name: 'Food Sensei',
-        subtitle: 'Asistente Inteligente de Cocina',
-        shortDescription:
-            'Plataforma asistida por IA para descubrir recetas, planificar menús y optimizar la operación de cocina con búsqueda semántica e inventario.',
-        longDescription:
-            'Food Sensei combina inteligencia artificial con la operación de cocina cotidiana. Permite descubrir recetas mediante búsqueda semántica, planificar menús según ingredientes disponibles, optimizar el inventario y dar sugerencias contextuales a cocineros profesionales y hogares. Apoyado por una base de datos vectorial para entender el lenguaje culinario más allá de palabras clave.',
-        features: [
-            'Búsqueda semántica de recetas',
-            'Planificación inteligente de menús',
-            'Sugerencias por inventario disponible',
-            'Base de datos vectorial (Qdrant)',
-            'Interfaz conversacional con IA',
-        ],
-        url: 'https://food-sensei.artesanosdigitalescom.com.mx/',
-        tags: ['IA', 'Gastronomía', 'Búsqueda Semántica'],
-        images: [
-            'https://images.pexels.com/photos/1640777/pexels-photo-1640777.jpeg?auto=compress&cs=tinysrgb&w=1200',
-            'https://images.pexels.com/photos/616401/pexels-photo-616401.jpeg?auto=compress&cs=tinysrgb&w=1200',
-            'https://images.pexels.com/photos/1640772/pexels-photo-1640772.jpeg?auto=compress&cs=tinysrgb&w=1200',
-        ],
-    },
-    {
-        number: '12',
-        name: 'Glassworks',
-        subtitle: 'CRM para Empresas de Vidrio y Aluminio',
-        shortDescription:
-            'Sistema de gestión de cotizaciones, proyectos y clientes para empresas de fabricación e instalación de vidrio y aluminio.',
-        longDescription:
-            'Glassworks es un CRM especializado para empresas de fabricación e instalación de vidrio, aluminio y carpintería. Centraliza cotizaciones, órdenes de fabricación, seguimiento de proyectos, gestión de clientes e instaladores, y reportes financieros. Diseñado para reemplazar hojas de cálculo y mensajes sueltos por un flujo único que va desde el primer contacto del cliente hasta la entrega final.',
-        features: [
-            'Cotizaciones detalladas por proyecto',
-            'Gestión de órdenes de fabricación',
-            'Seguimiento de instalaciones',
-            'Pipeline de clientes y prospectos',
-            'Reportes financieros y de obra',
-        ],
-        url: 'https://glassworks.artesanosdigitalescom.com.mx/',
-        tags: ['CRM', 'Manufactura', 'Construcción'],
-        images: [
-            'https://images.pexels.com/photos/1078884/pexels-photo-1078884.jpeg?auto=compress&cs=tinysrgb&w=1200',
-            'https://images.pexels.com/photos/1216544/pexels-photo-1216544.jpeg?auto=compress&cs=tinysrgb&w=1200',
-            'https://images.pexels.com/photos/1571460/pexels-photo-1571460.jpeg?auto=compress&cs=tinysrgb&w=1200',
-        ],
+        url: 'https://deepread.site/',
+        action: 'Probar DeepRead',
+        tags: ['Lectura', 'Educación'],
+        images: ['/portfolio/deepread.jpg'],
     },
 ];
 
@@ -350,7 +144,7 @@ function ProjectModal({ project, onClose }: ProjectModalProps) {
                                 <motion.img
                                     key={imageIndex}
                                     src={project.images[imageIndex]}
-                                    alt={`${project.name} screenshot ${imageIndex + 1}`}
+                                    alt={`Captura de ${project.name} ${imageIndex + 1}`}
                                     className="project-modal-image"
                                     initial={{ opacity: 0, scale: 1.05 }}
                                     animate={{ opacity: 1, scale: 1 }}
@@ -416,7 +210,7 @@ function ProjectModal({ project, onClose }: ProjectModalProps) {
                                 rel="noopener noreferrer"
                                 className="btn-solid project-modal-demo"
                             >
-                                Ver Demo en Vivo →
+                                {project.action} →
                             </a>
                         </div>
                     </motion.div>
@@ -485,10 +279,10 @@ export default function Portfolio() {
                 >
                     <span className="eyebrow">Portafolio</span>
                     <h2 className="portfolio-heading serif-display">
-                        Nuestro <i>Trabajo</i>
+                        Nuestras <i>demos</i>
                     </h2>
                     <p className="portfolio-subtitle">
-                        Productos que construimos junto a nuestros clientes. Cada uno nació de una necesidad real y sigue creciendo con quienes lo usan.
+                        Elige un proyecto para ver cómo funciona y abrir su sitio.
                     </p>
                 </motion.div>
 

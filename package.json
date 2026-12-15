@@ -9,6 +9,8 @@
     "lint": "next lint"
   },
   "dependencies": {
+    "@fontsource/cormorant-garamond": "5.3.1",
+    "@fontsource/inter": "5.3.2",
     "better-sqlite3": "^12.8.0",
     "drizzle-orm": "^0.45.2",
     "framer-motion": "^12.27.1",

@@ -39,13 +39,13 @@ export default function ContactCTA({ onStartDiscovery }: ContactCTAProps) {
                         <span className="contact-detail-value">+52 (951) 238-9703</span>
                     </a>
                     <a
-                        href="https://maps.app.goo.gl/GBZAKSL58avatS9a9"
+                        href="https://www.google.com/maps/search/?api=1&query=San+Pedro+Cholula%2C+Puebla%2C+M%C3%A9xico"
                         target="_blank"
                         rel="noopener noreferrer"
                         className="contact-detail-item"
                     >
                         <span className="contact-detail-label">Ubicación</span>
-                        <span className="contact-detail-value">Huajuapan de León, Santa Teresa, Oaxaca</span>
+                        <span className="contact-detail-value">San Pedro Cholula, Puebla</span>
                     </a>
                 </div>
 
@@ -61,19 +61,32 @@ export default function ContactCTA({ onStartDiscovery }: ContactCTAProps) {
                 animate={inView ? { opacity: 1, y: 0 } : {}}
                 transition={{ ...slow, delay: 0.4 }}
             >
-                <span className="eyebrow" style={{ color: 'var(--accent-green)' }}>Descubrimiento</span>
-                <h3 className="contact-cta-title serif-display">
-                    Cuéntanos sobre tu proyecto
-                </h3>
-                <p className="contact-cta-body">
-                    Te guiaremos con preguntas personalizadas para entender tu negocio y crear un brief a medida. Solo toma unos minutos.
-                </p>
-                <button className="btn-solid contact-cta-btn" onClick={onStartDiscovery}>
-                    Empezar Descubrimiento
-                </button>
-                <p className="meta-text" style={{ marginTop: 'var(--space-sm)', opacity: 0.5 }}>
-                    ~3 minutos · Sin compromiso
-                </p>
+                {process.env.NEXT_PUBLIC_STATIC_SITE === '1' ? (
+                    <>
+                        <span className="eyebrow" style={{ color: 'var(--accent-green)' }}>WhatsApp</span>
+                        <h3 className="contact-cta-title serif-display">Cuéntanos sobre tu proyecto</h3>
+                        <p className="contact-cta-body">¿Qué tarea de tu negocio te gustaría simplificar?</p>
+                        <a className="btn-solid contact-cta-btn" href="https://wa.me/529512389703">
+                            Escribir por WhatsApp
+                        </a>
+                    </>
+                ) : (
+                    <>
+                        <span className="eyebrow" style={{ color: 'var(--accent-green)' }}>Descubrimiento</span>
+                        <h3 className="contact-cta-title serif-display">
+                            Cuéntanos sobre tu proyecto
+                        </h3>
+                        <p className="contact-cta-body">
+                            Te guiaremos con preguntas personalizadas para entender tu negocio y crear un brief a medida. Solo toma unos minutos.
+                        </p>
+                        <button className="btn-solid contact-cta-btn" onClick={onStartDiscovery}>
+                            Empezar Descubrimiento
+                        </button>
+                        <p className="meta-text" style={{ marginTop: 'var(--space-sm)', opacity: 0.5 }}>
+                            ~3 minutos · Sin compromiso
+                        </p>
+                    </>
+                )}
             </motion.div>
         </section>
     );

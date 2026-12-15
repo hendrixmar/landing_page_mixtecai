@@ -539,7 +539,7 @@ h1, h2, h3, .serif-display {
 .portfolio-track::-webkit-scrollbar { display: none; }
 
 .portfolio-card {
-    flex: 0 0 clamp(320px, 32vw, 440px);
+    flex: 0 0 52%;
     scroll-snap-align: center;
     background-color: var(--bg-dark);
     border: 1px solid var(--hairline-light);
@@ -548,6 +548,17 @@ h1, h2, h3, .serif-display {
     flex-direction: column;
     overflow: hidden;
     transition: transform 0.4s ease, border-color 0.3s ease;
+}
+
+@media (min-width: 1152px) {
+    .portfolio-card {
+        flex: 1 1 0;
+        min-width: 0;
+    }
+    .portfolio .portfolio-controls,
+    .portfolio .portfolio-dots {
+        display: none;
+    }
 }
 
 .portfolio-card:hover {
@@ -1654,7 +1665,7 @@ h1, h2, h3, .serif-display {
 .project-modal-image {
     width: 100%;
     height: 100%;
-    object-fit: cover;
+    object-fit: contain;
     position: absolute;
     inset: 0;
 }
