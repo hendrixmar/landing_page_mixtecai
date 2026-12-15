@@ -31,7 +31,7 @@ export default function Testimonials() {
             >
                 <span className="eyebrow" style={{ color: 'var(--accent-green)' }}>Testimonios</span>
                 <h2 className="testimonials-title serif-display">
-                    "Llevamos <i>Cholula</i> al siguiente nivel."
+                    &quot;Llevamos <i>Cholula</i> al siguiente nivel.&quot;
                 </h2>
                 <div className="testimonials-founder">
                     <span className="founder-name">Hendrik Martina</span>
@@ -47,7 +47,7 @@ export default function Testimonials() {
                         animate={inView ? { opacity: 1, x: 0 } : {}}
                         transition={{ ...slow, delay: 0.4 + i * 0.3 }}
                     >
-                        <p className="testimonial-quote">"{t.quote}"</p>
+                        <p className="testimonial-quote">&quot;{t.quote}&quot;</p>
                         <div className="testimonial-author">
                             <span className="testimonial-name">{t.author}</span>
                         </div>

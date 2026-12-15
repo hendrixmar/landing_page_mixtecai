@@ -337,6 +337,8 @@ export default function Portfolio() {
                             key={project.number}
                         >
                             <div className="portfolio-card-image">
+                                {/* Keep public captures available in the static export without an image server. */}
+                                {/* eslint-disable-next-line @next/next/no-img-element */}
                                 <img src={project.images[0]} alt={project.name} loading="lazy" />
                                 <span className="portfolio-card-number">{project.number}</span>
                             </div>

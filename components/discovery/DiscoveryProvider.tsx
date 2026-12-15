@@ -69,6 +69,25 @@ export function useDiscovery() {
 export default function DiscoveryProvider({ children }: { children: React.ReactNode }) {
     const [state, dispatch] = useReducer(reducer, initialState);
 
+    const generateBriefFromAnswers = useCallback(async (answers: DiscoveryAnswer[]) => {
+        try {
+            const res = await fetch('/api/discovery/generate-brief', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ answers }),
+            });
+            const data = await res.json();
+
+            if (data.error) {
+                dispatch({ type: 'SET_ERROR', error: data.error });
+            } else {
+                dispatch({ type: 'SET_BRIEF', brief: data.brief as DiscoveryBrief });
+            }
+        } catch {
+            dispatch({ type: 'SET_ERROR', error: 'Error generando el brief.' });
+        }
+    }, []);
+
     const fetchQuestion = useCallback(async (answers: DiscoveryAnswer[]) => {
         try {
             const res = await fetch('/api/discovery/next-question', {
@@ -90,26 +109,7 @@ export default function DiscoveryProvider({ children }: { children: React.ReactN
         } catch {
             dispatch({ type: 'SET_ERROR', error: 'Error de conexión. Intenta de nuevo.' });
         }
-    }, []);
-
-    const generateBriefFromAnswers = useCallback(async (answers: DiscoveryAnswer[]) => {
-        try {
-            const res = await fetch('/api/discovery/generate-brief', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ answers }),
-            });
-            const data = await res.json();
-
-            if (data.error) {
-                dispatch({ type: 'SET_ERROR', error: data.error });
-            } else {
-                dispatch({ type: 'SET_BRIEF', brief: data.brief as DiscoveryBrief });
-            }
-        } catch {
-            dispatch({ type: 'SET_ERROR', error: 'Error generando el brief.' });
-        }
-    }, []);
+    }, [generateBriefFromAnswers]);
 
     const submitAnswer = useCallback((answer: DiscoveryAnswer) => {
         dispatch({ type: 'SUBMIT_ANSWER', answer });
