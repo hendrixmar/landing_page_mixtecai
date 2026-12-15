@@ -1,0 +1,13 @@
+services:
+  web:
+    image: crisol.ephemeral.internal:8088/mixtecai/landing:${TAG:?Set TAG}
+    restart: unless-stopped
+    networks: [dokploy-network]
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:8080/health"]
+      interval: 10s
+      timeout: 4s
+      retries: 5
+networks:
+  dokploy-network:
+    external: true

@@ -35,9 +35,11 @@ export default function LandingPage() {
             <ContactCTA onStartDiscovery={() => setDiscoveryOpen(true)} />
             <Footer />
             <WhatsAppButton />
-            <DiscoveryProvider>
-                <DiscoveryOverlay open={discoveryOpen} onClose={() => setDiscoveryOpen(false)} />
-            </DiscoveryProvider>
+            {process.env.NEXT_PUBLIC_STATIC_SITE !== '1' && (
+                <DiscoveryProvider>
+                    <DiscoveryOverlay open={discoveryOpen} onClose={() => setDiscoveryOpen(false)} />
+                </DiscoveryProvider>
+            )}
         </>
     );
 }

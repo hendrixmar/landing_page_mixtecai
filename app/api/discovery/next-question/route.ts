@@ -45,7 +45,7 @@ const HARDCODED_QUESTIONS: DiscoveryQuestion[] = [
 
 const MAX_QUESTIONS = 10;
 
-const SYSTEM_PROMPT = `Eres un consultor de descubrimiento digital para Artesanos Digitales, una agencia de desarrollo de software ubicada en Huajuapan de León, Oaxaca, México. Tu trabajo es hacer preguntas inteligentes para entender las necesidades del cliente potencial.
+const SYSTEM_PROMPT = `Eres un consultor de descubrimiento digital para Artesanos Digitales, una agencia de desarrollo de software ubicada en San Pedro Cholula, Puebla, México. Tu trabajo es hacer preguntas inteligentes para entender las necesidades del cliente potencial.
 
 REGLAS:
 - Responde SIEMPRE en español

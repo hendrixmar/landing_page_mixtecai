@@ -10,12 +10,10 @@ const testimonials = [
     {
         quote: 'Gracias a Artesanos Digitales, tenemos nuestro sistema de estacionamiento y un punto de venta. El sistema de inventario automatizado nos ahorra horas de trabajo diario.',
         author: 'Frutería La Gran Fruta',
-        location: 'Huajuapan de León',
     },
     {
         quote: 'La solución web que implementaron nos ayudó a escalar la captación de clientes y mejorar nuestra administración de las operaciones diarias.',
         author: 'Envíos AD Express',
-        location: 'Oaxaca',
     },
 ];
 
@@ -33,7 +31,7 @@ export default function Testimonials() {
             >
                 <span className="eyebrow" style={{ color: 'var(--accent-green)' }}>Testimonios</span>
                 <h2 className="testimonials-title serif-display">
-                    "Llevamos la <i>Mixteca</i> al siguiente nivel."
+                    &quot;Llevamos <i>Cholula</i> al siguiente nivel.&quot;
                 </h2>
                 <div className="testimonials-founder">
                     <span className="founder-name">Hendrik Martina</span>
@@ -49,10 +47,9 @@ export default function Testimonials() {
                         animate={inView ? { opacity: 1, x: 0 } : {}}
                         transition={{ ...slow, delay: 0.4 + i * 0.3 }}
                     >
-                        <p className="testimonial-quote">"{t.quote}"</p>
+                        <p className="testimonial-quote">&quot;{t.quote}&quot;</p>
                         <div className="testimonial-author">
                             <span className="testimonial-name">{t.author}</span>
-                            <span className="meta-text">{t.location}</span>
                         </div>
                     </motion.div>
                 ))}

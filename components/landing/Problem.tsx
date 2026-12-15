@@ -61,7 +61,7 @@ export default function Problem() {
                     No entregamos y nos vamos. Entendemos tu operación, construimos lo que necesitas y crecemos contigo. Así de simple.
                 </p>
                 <blockquote className="problem-quote">
-                    "El costo de la curiosidad se ha reducido a 0."
+                    &quot;El costo de la curiosidad se ha reducido a 0.&quot;
                 </blockquote>
             </motion.div>
             <ScrollArrow to="services" light />

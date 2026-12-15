@@ -1,0 +1,11 @@
+{
+    admin off
+    persist_config off
+}
+
+:8080 {
+    root * /srv
+    encode gzip
+    header /health Cache-Control "no-store"
+    file_server
+}

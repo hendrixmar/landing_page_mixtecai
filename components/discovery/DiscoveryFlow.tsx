@@ -48,13 +48,13 @@ export default function DiscoveryFlow() {
                         <span className="contact-detail-value">+52 (951) 238-9703</span>
                     </a>
                     <a
-                        href="https://maps.app.goo.gl/GBZAKSL58avatS9a9"
+                        href="https://www.google.com/maps/search/?api=1&query=San+Pedro+Cholula%2C+Puebla%2C+M%C3%A9xico"
                         target="_blank"
                         rel="noopener noreferrer"
                         className="contact-detail-item"
                     >
                         <span className="contact-detail-label">Ubicación</span>
-                        <span className="contact-detail-value">Huajuapan de León, Santa Teresa, Oaxaca</span>
+                        <span className="contact-detail-value">San Pedro Cholula, Puebla</span>
                     </a>
                 </div>
 
