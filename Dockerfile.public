@@ -14,7 +14,18 @@ RUN npm run build && node scripts/check-site.mjs
 ARG REVISION
 RUN test -n "$REVISION" && printf '%s\n' "$REVISION" > out/health
 
-FROM caddy:2-alpine
+FROM caddy:2.11.9-builder-alpine AS caddy-build
+ENV GOPROXY=http://crisol.ephemeral.internal:8088/cache/go/
+RUN xcaddy build v2.11.9 \
+    --replace github.com/klauspost/compress=github.com/klauspost/compress@v1.20.2 \
+    --replace golang.org/x/net=golang.org/x/net@v0.62.0
+
+FROM caddy:2.11.9-alpine
+RUN printf '%s\n' \
+    'http://crisol.ephemeral.internal:8088/cache/alpine/v3.24/main' \
+    'http://crisol.ephemeral.internal:8088/cache/alpine/v3.24/community' > /etc/apk/repositories \
+    && apk upgrade --no-cache
+COPY --from=caddy-build /usr/bin/caddy /usr/bin/caddy
 COPY --from=build /app/out/ /srv/
 COPY Caddyfile /etc/caddy/Caddyfile
 USER 1000:1000
